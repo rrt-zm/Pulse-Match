@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(AppRouter.self) private var router
     @Environment(\.theme) private var theme
     @State private var showResetConfirm = false
+    @State private var showPrivacy = false
 
     var body: some View {
         ScrollView {
@@ -28,6 +29,9 @@ struct SettingsView: View {
             }
         } message: {
             Text("This permanently clears records, currency, themes, missions, and achievements. Your settings are kept.")
+        }
+        .sheet(isPresented: $showPrivacy) {
+            PrivacyPolicyView()
         }
     }
 
@@ -110,6 +114,14 @@ struct SettingsView: View {
                 showResetConfirm = true
             } label: {
                 actionRow("Reset Progress", glyph: "trash.fill", color: theme.red)
+            }
+            .buttonStyle(.plain)
+            divider
+            Button {
+                UIHaptic.tap()
+                showPrivacy = true
+            } label: {
+                actionRow("Privacy Policy", glyph: "hand.raised.fill", color: theme.accent)
             }
             .buttonStyle(.plain)
         }

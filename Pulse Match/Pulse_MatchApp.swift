@@ -7,7 +7,7 @@ struct Pulse_MatchApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            LaunchRouterView()
                 .environment(store)
                 .environment(router)
                 .preferredColorScheme(.dark)
